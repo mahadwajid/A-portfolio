@@ -1,0 +1,920 @@
+:root {
+    --bg: #0f0f0f;
+    --text: #e0e0e0;
+    --accent: #d4af37;
+    --card: #1a1a1a;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+}
+
+h1,
+h2,
+h3 {
+    font-family: 'Playfair Display', serif;
+}
+
+/* Nav */
+header {
+    position: fixed;
+    width: 100%;
+    top: 20px;
+    /* Floating from top */
+    z-index: 1000;
+    background: transparent;
+    /* Removed full width blur */
+}
+
+.nav {
+    max-width: 1400px;
+    margin: auto;
+    padding: 0 2rem;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    /* Logo - Pill - Actions */
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.5rem;
+    color: var(--accent);
+    font-weight: bold;
+    justify-self: start;
+}
+
+/* The Pill */
+.nav-center-pill {
+    background: rgba(20, 20, 20, 0.6);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 0.8rem 2.5rem;
+    border-radius: 100px;
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s;
+}
+
+.nav-center-pill:hover {
+    border-color: rgba(212, 175, 55, 0.3);
+    background: rgba(20, 20, 20, 0.8);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+}
+
+.nav-center-pill a {
+    color: #aaa;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: color 0.3s;
+}
+
+.nav-center-pill a:hover,
+.nav-center-pill a.active {
+    color: #fff;
+}
+
+/* Right Side Actions */
+.nav-right {
+    justify-self: end;
+}
+
+.nav-btn {
+    padding: 0.7rem 1.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 50px;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: all 0.3s;
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.nav-btn:hover {
+    background: var(--accent);
+    color: #000;
+    border-color: var(--accent);
+}
+
+.nav-links {
+    /* Reset old styles just in case, but we are replacing the class in HTML */
+    display: contents;
+}
+
+/* Hero */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 100%);
+    position: relative;
+    overflow: hidden;
+    padding: 8rem 2rem 2rem;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(212, 175, 55, 0.05) 0%, transparent 60%);
+    animation: rotateBG 20s linear infinite;
+    z-index: 1;
+    pointer-events: none;
+}
+
+@keyframes rotateBG {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    max-width: 1200px;
+    width: 100%;
+    gap: 4rem;
+    z-index: 2;
+}
+
+.hero-content-left {
+    text-align: left;
+}
+
+.hero h1 {
+    font-size: 3.5rem;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+    line-height: 1.2;
+    font-family: 'Playfair Display', serif;
+}
+
+.hero h2 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    background: linear-gradient(to right, #d4af37, #f8f8f8);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-family: 'Inter', sans-serif;
+}
+
+.hero p {
+    font-size: 1.1rem;
+    color: #ccc;
+    margin-bottom: 2rem;
+    max-width: 500px;
+    line-height: 1.6;
+}
+
+.social-icons {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.social-icons a {
+    color: var(--text);
+    font-size: 1.5rem;
+    transition: color 0.3s, transform 0.3s;
+}
+
+.social-icons a:hover {
+    color: var(--accent);
+    transform: translateY(-3px);
+}
+
+.btn {
+    background: var(--accent);
+    color: var(--bg);
+    padding: 1rem 2.5rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: all 0.3s;
+    display: inline-block;
+}
+
+.btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 20px rgba(212, 175, 55, 0.3);
+}
+
+.hero-image-container {
+    position: relative;
+    width: 450px;
+    height: 450px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transform-style: preserve-3d;
+}
+
+.globe {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    animation: float 6s ease-in-out infinite;
+}
+
+.ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border: 2px solid rgba(212, 175, 55, 0.3);
+    border-radius: 50%;
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.1);
+}
+
+.ring:nth-child(1) {
+    width: 100%;
+    height: 100%;
+    border-top-color: transparent;
+    border-left-color: var(--accent);
+    animation: spin1 10s linear infinite;
+}
+
+.ring:nth-child(2) {
+    width: 80%;
+    height: 80%;
+    border-right-color: transparent;
+    border-bottom-color: #fff;
+    animation: spin2 15s linear infinite reverse;
+}
+
+.ring:nth-child(3) {
+    width: 110%;
+    height: 110%;
+    border: 1px dashed rgba(255, 255, 255, 0.2);
+    animation: spin1 20s linear infinite;
+}
+
+.hero-image {
+    display: none;
+}
+
+.icons-container {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    animation: orbit-spin 20s linear infinite;
+}
+
+@keyframes orbit-spin {
+    from {
+        transform: rotateY(0deg);
+    }
+
+    to {
+        transform: rotateY(360deg);
+    }
+}
+
+.floating-icon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    /* Center the element before transforming */
+    margin-top: -30px;
+    margin-left: -30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    border-radius: 12px;
+    width: 60px;
+    height: 60px;
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.1);
+    transform-style: preserve-3d;
+    /* No individual float animation, just orbit */
+}
+
+.adobe-icon {
+    font-family: 'Inter', sans-serif;
+    font-weight: bold;
+    font-size: 1.2rem;
+    color: var(--accent);
+}
+
+/* Circular Orbit Positions (360 / 5 = 72deg) */
+/* We counter-rotate the icon content so it faces outward or somewhat consistent if desired, 
+           but for a pure orbit, fixed attachment is fine. 
+           To make them face the viewer, we would need counter-rotation inside the icon.
+           For now, let's just place them on the ring. */
+
+.icon-1 {
+    transform: rotateY(0deg) translateZ(180px);
+}
+
+/* Figma */
+.icon-2 {
+    transform: rotateY(72deg) translateZ(180px);
+}
+
+/* Ai */
+.icon-3 {
+    transform: rotateY(144deg) translateZ(180px);
+}
+
+/* Ps */
+.icon-4 {
+    transform: rotateY(216deg) translateZ(180px);
+}
+
+/* Xd */
+.icon-5 {
+    transform: rotateY(288deg) translateZ(180px);
+}
+
+/* Layer */
+
+/* Optional: Add a slight tilt to the whole container for 3D feel */
+.globe {
+    transform: rotateX(10deg);
+}
+
+/* Update spin to be smoother/slower for the globe */
+@keyframes spin1 {
+    0% {
+        transform: translate(-50%, -50%) rotateX(60deg) rotateZ(0deg);
+    }
+
+    100% {
+        transform: translate(-50%, -50%) rotateX(60deg) rotateZ(360deg);
+    }
+}
+
+@keyframes spin2 {
+    0% {
+        transform: translate(-50%, -50%) rotateY(60deg) rotateZ(0deg);
+    }
+
+    100% {
+        transform: translate(-50%, -50%) rotateY(60deg) rotateZ(360deg);
+    }
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+/* Responsive */
+@media (max-width: 968px) {
+    .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 3rem;
+    }
+
+    .hero-content-left {
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .hero-image {
+        max-width: 300px;
+    }
+}
+
+
+
+/* About Section */
+.about {
+    padding: 8rem 2rem;
+    max-width: 1400px;
+    margin: auto;
+    background: var(--bg);
+}
+
+.about-container {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+/* Left Image Side */
+.about-image-wrapper {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.about-img {
+    width: 100%;
+    max-width: 400px;
+    border-radius: 20px;
+    object-fit: cover;
+    z-index: 2;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.about-img-bg {
+    position: absolute;
+    width: 100%;
+    max-width: 400px;
+    height: 100%;
+    background: var(--accent);
+    border-radius: 20px;
+    top: 20px;
+    right: -20px;
+    /* Offset background */
+    opacity: 0.1;
+    z-index: 1;
+}
+
+/* Circular Badge */
+.circular-badge {
+    position: absolute;
+    bottom: -30px;
+    right: -30px;
+    /* Adjust based on preference */
+    width: 150px;
+    height: 150px;
+    background: var(--card);
+    /* Or white if preferred, using dark card for theme */
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    z-index: 3;
+    border: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.circular-badge svg {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    animation: rotateText 20s linear infinite;
+}
+
+.circular-badge text {
+    font-size: 10px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    fill: var(--text);
+    /* Text color */
+    letter-spacing: 2px;
+}
+
+.badge-icon {
+    font-size: 2rem;
+}
+
+@keyframes rotateText {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* Right Content Side */
+.about-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.section-subtitle {
+    color: var(--accent);
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.section-title {
+    font-size: 3rem;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+}
+
+.about-description {
+    color: #ccc;
+    line-height: 1.8;
+    font-size: 1.05rem;
+    max-width: 600px;
+}
+
+/* Info Cards */
+.info-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1rem;
+}
+
+.info-card {
+    background: var(--card);
+    /* Dark card background */
+    padding: 1.5rem;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    /* Subtle border */
+    text-align: center;
+    transition: transform 0.3s;
+    display: flex;
+    /* Flexbox for centering content */
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    /* Ensure equal height if grid stretches */
+}
+
+.info-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent);
+}
+
+.card-icon {
+    font-size: 1.5rem;
+    color: var(--accent);
+    margin-bottom: 1rem;
+}
+
+.info-card h3 {
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+    color: #fff;
+}
+
+.info-card p {
+    font-size: 0.85rem;
+    /* Smaller text for details */
+    color: #aaa;
+    line-height: 1.4;
+}
+
+/* Tools Section */
+.tools-section {
+    margin-top: 2rem;
+}
+
+.tools-section h3 {
+    font-size: 1.2rem;
+    color: #ccc;
+    /* Subtle title */
+    margin-bottom: 1rem;
+    font-weight: 400;
+    /* Regular weight */
+}
+
+.tools-grid {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.tool-icon {
+    width: 50px;
+    height: 50px;
+    background: var(--card);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5rem;
+    color: #fff;
+    /* Default icon color */
+    transition: all 0.3s;
+}
+
+.tool-icon:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-3px);
+}
+
+/* About Responsive */
+@media (max-width: 968px) {
+    .about-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .about-image-wrapper {
+        margin-bottom: 3rem;
+        /* Space between image and text */
+        justify-content: center;
+        /* Ensure centering */
+    }
+
+    .about-content {
+        align-items: center;
+        /* Center text content */
+    }
+
+    .circular-badge {
+        right: 0;
+        /* Adjust badge position on mobile if needed */
+        bottom: -20px;
+    }
+
+    .about-img-bg {
+        right: -10px;
+        /* Reduce offset on smaller screens */
+        top: 10px;
+    }
+}
+
+/* Projects */
+.projects {
+    padding: 8rem 2rem;
+    max-width: 1400px;
+    margin: auto;
+}
+
+.projects h2 {
+    text-align: center;
+    font-size: 3rem;
+    margin-bottom: 4rem;
+    color: var(--accent);
+}
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 3rem;
+}
+
+.project-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    transition: transform 0.4s;
+    background-color: var(--card);
+    /* Fallback background */
+    min-height: 250px;
+    /* Ensure visibility */
+}
+
+.project-card:hover {
+    transform: translateY(-15px);
+}
+
+.project-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s;
+}
+
+.project-card:hover img {
+    transform: scale(1.1);
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+    display: flex;
+    flex-direction: column;
+    justify-content: end;
+    padding: 2rem;
+    opacity: 0;
+    transition: opacity 0.4s;
+}
+
+.project-card:hover .overlay {
+    opacity: 1;
+}
+
+.overlay h3 {
+    font-size: 1.8rem;
+    color: white;
+}
+
+.overlay p {
+    color: #ccc;
+    margin-top: 0.5rem;
+}
+
+/* Contact */
+.contact {
+    padding: 8rem 2rem;
+    background: var(--card);
+    text-align: center;
+}
+
+.contact h2 {
+    font-size: 3rem;
+    margin-bottom: 3rem;
+    color: var(--accent);
+}
+
+.contact form {
+    max-width: 600px;
+    margin: auto;
+    display: grid;
+    gap: 1.5rem;
+}
+
+.contact input,
+.contact textarea {
+    padding: 1rem;
+    border-radius: 12px;
+    border: none;
+    background: #222;
+    color: white;
+    font-size: 1rem;
+}
+
+.contact button {
+    padding: 1rem;
+    background: var(--accent);
+    color: var(--bg);
+    border: none;
+    border-radius: 50px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.contact button:hover {
+    transform: scale(1.05);
+}
+
+#form-message {
+    margin-top: 1rem;
+    font-weight: bold;
+}
+
+footer {
+    text-align: center;
+    padding: 2rem;
+    background: #000;
+    font-size: 0.9rem;
+}
+
+/* Hamburger */
+.hamburger {
+    display: none;
+    font-size: 1.5rem;
+    color: var(--text);
+    cursor: pointer;
+}
+
+/* Responsive */
+@media (max-width: 968px) {
+    .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 3rem;
+    }
+
+    .hero-content-left {
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .hero-image-container {
+        width: 100%;
+        max-width: 400px;
+        /* Scale down slightly */
+        height: auto;
+        aspect-ratio: 1/1;
+    }
+
+    .nav {
+        padding: 0 1.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .nav {
+        grid-template-columns: auto auto auto;
+        /* Logo - Hamburger - Actions (or Logo - Actions - Hamburger) */
+        justify-content: space-between;
+        position: relative;
+    }
+
+    .hamburger {
+        display: block;
+        order: 3;
+        /* Move hamburger to right */
+    }
+
+    .logo {
+        order: 1;
+    }
+
+    .nav-right {
+        order: 2;
+        margin-right: 1rem;
+        display: none;
+        /* Optional: Hide CTA on very small screens or keep it */
+    }
+
+    /* Mobile Menu (Pill transforms into Dropdown) */
+    .nav-center-pill {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        width: 90%;
+        margin: 1rem auto;
+        background: rgba(15, 15, 15, 0.95);
+        border-radius: 20px;
+        padding: 2rem;
+        gap: 1.5rem;
+        align-items: center;
+        border: 1px solid rgba(212, 175, 55, 0.2);
+    }
+
+    .nav-center-pill.active {
+        display: flex;
+        animation: fadeIn 0.3s ease;
+    }
+
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+
+    .hero h2 {
+        font-size: 1.8rem;
+    }
+
+    .project-grid {
+        grid-template-columns: 1fr;
+        /* Stack projects on mobile */
+    }
+
+    .contact form {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-image-container {
+        max-width: 300px;
+    }
+
+    .nav-btn {
+        padding: 0.5rem 1rem;
+        font-size: 0.8rem;
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
